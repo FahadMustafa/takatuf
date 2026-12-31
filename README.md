@@ -1,4 +1,9 @@
-# Takatuf
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/takatuf-logo-dark.svg">
+    <img src="assets/takatuf-logo.svg" alt="Takatuf تكاتف" width="380">
+  </picture>
+</h1>
 
 **Share idle GPUs with people you trust.**
 

@@ -1,0 +1,31 @@
+name: Design feedback
+description: Challenge or improve part of the design
+labels: ["design"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - Objectives
+        - Architecture
+        - Devices and jobs
+        - Security and trust
+        - Coding agents
+        - Roadmap
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What would you change, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: Have you seen this work, or fail, somewhere?
+      description: Links and real experience help us most.
+    validations:
+      required: false

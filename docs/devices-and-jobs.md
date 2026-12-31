@@ -1,6 +1,6 @@
 # Devices and jobs
 
-Names, commands and numbers here are proposals to react to, not a finished interface.
+The names, commands and numbers on this page are proposals. Nothing here is a finished interface, so tell us what looks wrong.
 
 ## Adding a device
 
@@ -20,7 +20,7 @@ sequenceDiagram
     App-->>Web: Test passed, device goes live
 ```
 
-The owner approves the device in a browser where they are already signed in. No password or key passes through the install steps, so they are safe to hand to a coding agent.
+The owner approves the device in a browser where they're already signed in. No password or key passes through the install steps, so they're safe to hand to a coding agent.
 
 ### Prompt for a coding agent
 
@@ -61,7 +61,7 @@ A new device serves no cluster until its owner picks one. The rules at the top a
 
 ## Is the machine free?
 
-The owner app looks at several signals together:
+GPU load alone can't answer that. Someone typing an email is using the machine even though the GPU is quiet, so the owner app looks at several signals together:
 
 - keyboard and mouse activity
 - GPU load and memory used by anything other than our job
@@ -69,8 +69,6 @@ The owner app looks at several signals together:
 - mains power or battery
 - temperature
 - the owner's hours, and the pause button
-
-GPU load alone is not enough. Someone typing an email is using the machine even though the GPU is quiet.
 
 ## Two kinds of job
 
@@ -108,9 +106,7 @@ checkpoint: /work/checkpoint
 network: [huggingface.co, pypi.org]   # everything else is blocked
 ```
 
-- **You send a repository and a command**, not a container image. You can bring your own image if you need one.
-- **Private code** is packed and uploaded encrypted. We never put your Git credentials on someone else's machine.
-- **Network access is off** except for the addresses the job lists.
+You send a repository and a command, and you only need to bring a container image if the ready-made ones don't suit you. We pack private code and upload it encrypted, and we never put your Git credentials on someone else's machine. Network access is off except for the addresses the job lists.
 
 ## Life of a job
 
@@ -131,46 +127,44 @@ stateDiagram-v2
     Cancelled --> [*]
 ```
 
-Three rules keep results trustworthy:
+A job counts as succeeded only when the exit code was 0 and the outputs were saved. Anything else isn't a success.
 
-1. **Succeeded means it worked.** The exit code was 0 and the outputs were saved. Anything else is not a success.
-2. **Failed and interrupted are different.** A crash is the job's problem, so we do not repeat it unless asked. An interruption is not the job's fault, so we do.
-3. **A finished job never runs again by itself.**
+We treat failures and interruptions differently. A crash is the job's problem, so we don't repeat it unless you asked us to. An interruption isn't the job's fault, so that one goes back in the queue. Once a job has finished, it never runs again by itself.
 
 ## Choosing a machine
 
-Only devices shared with the job's cluster are considered. From those, we remove machines that cannot take the job: wrong platform, too little GPU memory or disk, not allowed by the owner's rules, or not enough reserved time for a session.
+The scheduler considers only devices shared with the job's cluster. It drops any that can't take the job, because of the wrong platform, too little GPU memory or disk, the owner's rules, or not enough reserved time for a session.
 
-Then we rank what is left. We prefer machines that:
+Then it ranks what's left. We prefer machines that:
 
 1. belong to the submitter
 2. already have the model or environment downloaded
 3. have been reliable
 4. have the smallest GPU that fits, which keeps bigger ones free
 
-When several jobs are waiting in a cluster, members who have used the least recently go first. When two clusters want the same device, they take turns. Whether we also need a credit system is an [open question](open-questions.md#7-do-we-need-credits).
+When several jobs are waiting in a cluster, members who've used the least recently go first. When two clusters want the same device, they take turns. Whether we also need a credit system is an [open question](open-questions.md#7-do-we-need-credits).
 
 ## Coding agents
 
-Agents connect through [MCP](https://modelcontextprotocol.io). Proposed tools:
+Agents connect through [MCP](https://modelcontextprotocol.io). We're proposing these tools:
 
 | Tool | What it does |
 |---|---|
 | `check_capacity` | Which GPUs in the cluster are free now, or likely to be |
-| `estimate_job` | Whether a job fits, how long the wait may be, and whether it is within limits |
-| `submit_job` | Submit a job. Repeating the same request does not create a second job |
+| `estimate_job` | Whether a job fits, how long the wait may be, and whether it's within limits |
+| `submit_job` | Submit a job. Repeating the same request doesn't create a second job |
 | `get_job` | Status, exit code and the reason for any wait or failure |
 | `read_logs` | Read or search the logs |
 | `list_outputs` | Files the job produced |
 | `cancel_job` | Stop a job |
 
-Long jobs use [MCP Tasks](https://blog.modelcontextprotocol.io/posts/2026-07-28/), so an agent can start a job and return to it later. Files go through the `takatuf` command on the member's machine, which encrypts them first. They never pass through the MCP server.
+Long jobs use [MCP Tasks](https://blog.modelcontextprotocol.io/posts/2026-07-28/), so an agent can start a job and return to it later. Files never pass through the MCP server; they go through the `takatuf` command on the member's machine, which encrypts them first.
 
-**Every agent has its own key**, which works in one cluster, with limits set by the member:
+Every agent has its own key, which works in one cluster. The member sets its limits:
 
 - GPU hours per day, and jobs at once
 - longest run time
 - which devices it may use
 - an expiry date
 
-A job above the limit waits for the member to approve it. Any key can be cancelled on its own, without affecting the member or their other agents.
+A job above the limit waits for the member to approve it. They can cancel any key on its own, without affecting their account or their other agents.

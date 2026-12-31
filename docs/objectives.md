@@ -2,21 +2,19 @@
 
 ## What we want
 
-1. **Put idle GPUs to use** among people who know each other.
-2. **Never get in the owner's way.** Sharing a machine should cost its owner nothing they notice while they are using it.
-3. **Make submitting work easy** for people and for their coding agents, without building a container image first.
-4. **Protect the owner's machine and home network** from the jobs that run there.
-5. **Let anyone start a private group.** Anyone can create a [cluster](clusters.md) and invite people. Clusters cannot see each other.
-6. **Be clear about trust.** Everyone should know what is protected and what is not before they join.
+We want to put idle GPUs to use among people who know each other. For that to last, a few things have to be true:
 
-## Who it is for
+- Sharing a machine costs its owner nothing they'd notice while they're using it.
+- People and their coding agents can submit work easily, without building a container image first.
+- We protect the owner's machine and home network from the jobs that run there.
+- Anyone can start a private group by creating a [cluster](clusters.md) and inviting people, and clusters can't see each other.
+- Everyone knows what's protected, and what isn't, before they join.
 
-- **Admins** create a cluster and choose who to invite.
-- **Owners** have a laptop, desktop or mini PC with a GPU that is often idle.
-- **Submitters** need a GPU for a few minutes or a few hours at a time.
-- **Coding agents** submit and follow jobs for a member, using a key that the member controls.
+## Who it's for
 
-One account can be all of these, in several clusters. Nobody picks a role at sign-up: you become an admin by creating a cluster, and an owner by adding a device.
+An **owner** has a laptop, desktop or mini PC with a GPU that's often idle. A **submitter** needs a GPU for a few minutes or a few hours at a time, and may leave the submitting to a **coding agent**, which follows the job using a key the member controls. Somebody also has to create the cluster and choose who to invite, and that person is its **admin**.
+
+One account can be all of these, in several clusters. Nobody picks a role at sign-up: creating a cluster makes you an admin, and adding a device makes you an owner.
 
 ## Good first uses
 
@@ -25,25 +23,25 @@ One account can be all of these, in several clusters. Nobody picks a role at sig
 | Transcribing audio | Very good | Splits into independent pieces that can run anywhere |
 | Batch image or text generation, embeddings | Very good | Same reason |
 | Trying many settings, small fine-tunes | Good | Each run is separate, and can restart from a checkpoint |
-| Exploring interactively over SSH | Good, in reserved hours | Needs a machine that will not be taken away halfway |
+| Exploring interactively over SSH | Good, in reserved hours | Needs a machine that won't be taken away halfway |
 | Always-on services | Poor | Machines come and go |
 | Training one model across many machines | Poor | Home networks are slow, and one machine leaving can stop the whole run |
 
-## What we will not do
+## What we won't do
 
-- **No public marketplace.** Anyone can create a cluster, but joining one takes an invitation, and there is no list of clusters to browse.
-- **No payments.** Nobody rents out a machine for money.
-- **No throttled sharing.** We do not slow a job down so the owner can work beside it. The job leaves.
-- **No confidential work.** We cannot stop an owner from reading a job on their own machine, so private or customer data does not belong here.
-- **No training split across machines**, at least for now.
+There won't be a public marketplace. Anyone can create a cluster, but joining one takes an invitation, and we don't publish a list of clusters to browse. Payments are out as well, so nobody rents out a machine for money.
 
-## How we will know it works
+We won't slow a job down so that the owner can work beside it. The job leaves.
+
+Confidential work doesn't belong here, and that includes private or customer data, because we can't stop an owner from reading a job on their own machine. We're also leaving out training one model across several machines, at least for now.
+
+## How we'll know it works
 
 The first version has done its job when:
 
 - a coding agent can submit a transcription job and get the right text back, with no human help after the member approves its key
 - the same job runs on both a Linux and a Windows machine
 - an owner can sit down mid-job and have their GPU back within a minute, and the job still finishes elsewhere
-- a job that crashes is always reported as failed, and a finished job never runs again by itself
+- we always report a crashed job as failed, and a finished job never runs again by itself
 - a new owner can add a device in under 15 minutes
-- a member of one cluster cannot find out that another cluster exists
+- a member of one cluster can't find out that another cluster exists

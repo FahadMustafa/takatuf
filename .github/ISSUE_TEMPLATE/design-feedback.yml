@@ -9,6 +9,7 @@ body:
       options:
         - Objectives
         - Architecture
+        - Clusters
         - Devices and jobs
         - Security and trust
         - Coding agents

@@ -1,8 +1,6 @@
 # Clusters
 
-A cluster is a private group with its own members, devices and jobs. Anyone with an account can create one and becomes its admin. The admin decides who to invite.
-
-You can belong to several clusters, for example one with old classmates and one with colleagues.
+A cluster is a private group with its own members, devices and jobs. Anyone with an account can create one, which makes them its admin, and the admin decides who to invite. You can belong to several, for example one with old classmates and one with colleagues.
 
 ```mermaid
 flowchart LR
@@ -25,11 +23,7 @@ flowchart LR
 
 ## You only see your own clusters
 
-You see the clusters you created and the ones you were invited to. Nothing else.
-
-- There is no public list or search.
-- If you open the address of a cluster you do not belong to, you get the same "not found" page as for one that does not exist.
-- The same applies to the command and to coding agents.
+Your own clusters are the ones you created and the ones you were invited to. We don't publish a list, and there's no search. If you open the address of a cluster you don't belong to, you get the same "not found" page as for one that doesn't exist, and the command and coding agents get the same answer.
 
 ## Who can do what
 
@@ -43,31 +37,27 @@ You see the clusters you created and the ones you were invited to. Nothing else.
 | See who ran what, and when | Yes | Their own jobs, and jobs on their own devices |
 | Make someone else an admin, or delete the cluster | Yes | No |
 
-Being an admin does not give control over other people's machines. An admin cannot change an owner's rules, use a device its owner has not shared, or open someone's job files.
+Admins have no control over other people's machines. They can't change an owner's rules, use a device its owner hasn't shared, or open someone's job files.
 
 ## Invitations
 
-- Only admins can invite.
-- Each link works for one person, expires after 7 days, and can be cancelled.
-- Before accepting, you see the cluster's name and who invited you.
+Only admins can invite. Each link works for one person and expires after 7 days, and an admin can cancel it sooner. Before you accept, you see the cluster's name and who invited you.
 
-## Devices belong to people, not clusters
+## Devices belong to their owners
 
-- An owner chooses which of their clusters a device serves. It can be none, one or several.
-- Rules can differ for each cluster. You might allow SSH sessions for one and only batch jobs for another.
-- A device still runs one job at a time, whichever cluster it came from. If two clusters want it, they take turns.
-- Members of one cluster see the device as busy when it is working for another. They do not see why, or for whom.
+As an owner, you choose which of your clusters a device serves, and the answer can be none. Your rules can differ for each one too: you might allow SSH sessions for one cluster and only batch jobs for another.
 
-**New members can run jobs on your device.** When an admin invites someone, that person can use the devices shared with the cluster. Owners are told when someone joins, and can block any member from their device. Whether owners should approve each new person is an [open question](open-questions.md#11-should-owners-approve-each-new-member).
+A device still runs one job at a time, whichever cluster it came from, and if two clusters want it they take turns. While it works for one, members of the other see it as busy. They don't see why, or for whom.
+
+**New members can run jobs on your device.** When an admin invites someone, that person can use the devices shared with the cluster. We tell owners when someone joins, and they can block any member from their device. Whether owners should approve each new person is an [open question](open-questions.md#11-should-owners-approve-each-new-member).
 
 ## Jobs and agent keys belong to one cluster
 
-- A job runs only on devices shared with its cluster, and its files are encrypted only for those devices.
-- An agent key works in one cluster. An agent working for one group cannot see that you belong to another.
+A job runs only on devices shared with its cluster, and its files are encrypted only for those devices. An agent key works in one cluster as well, so an agent working for one group can't see that you belong to another.
 
 ## Leaving
 
-When someone leaves or is removed, this happens straight away:
+When someone leaves, or an admin removes them, it takes effect straight away:
 
 - their waiting jobs are cancelled and their running jobs stop
 - their agent keys for that cluster stop working
@@ -75,11 +65,10 @@ When someone leaves or is removed, this happens straight away:
 
 The last admin has to hand over to someone else or delete the cluster.
 
-## How clusters are kept apart
+## How we keep clusters apart
 
-- **Separate records.** Each cluster has its own scheduler and its own store of jobs, so a mistake in one query cannot return another cluster's jobs.
-- **One check for everyone.** The web app, the command and coding agents all go through the same membership check on every request.
-- **The device decides.** A device shared by two clusters has a single connection, and that connection accepts one job at a time.
-- **Tested on purpose.** Our tests will include a member of one cluster trying to find, guess and reach things in another.
+Each cluster has its own scheduler and its own store of jobs, so a mistake in one query can't return another cluster's jobs. The web app, the command and coding agents all go through the same membership check on every request. If two clusters share a device, it still has a single connection, and that connection accepts one job at a time.
 
-Accounts and the list of who belongs to which cluster are shared across the service, because one login has to work everywhere. Whoever runs the service can see them. See [Security](security.md#what-the-service-can-see).
+We'll test this on purpose, with a member of one cluster trying to find, guess and reach things in another.
+
+Accounts are the exception. One login has to work everywhere, so the whole service shares the accounts and the list of who belongs to which cluster, and whoever runs the service can see them. [Security](security.md#what-the-service-can-see) has the full list of what they can see.

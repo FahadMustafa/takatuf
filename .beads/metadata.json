@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "takatuf",
+  "project_id": "f6f89a7c-e007-4ad1-b844-55257c2b4379"
+}
